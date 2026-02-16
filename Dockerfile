@@ -2,7 +2,6 @@ ARG SQUADJS_VERSION="4.2.0"
 ARG NODE_VERSION=18
 #ARG YARN_VERSION=1.22 # For doc purposes yarn is already installed.
 
-
 # Stage 1: Build environment
 FROM node:${NODE_VERSION} AS build
 
@@ -20,8 +19,7 @@ RUN curl -L -o SquadJS.zip "https://github.com/Team-Silver-Sphere/SquadJS/archiv
     mv SquadJS-${SQUADJS_VERSION} SquadJS && \
     ls -lah && \
     rm SquadJS.zip && \
-    yarn --cwd="./SquadJS" --ignore-optional install
-
+    yarn --cwd="./SquadJS" --ignore-engines install
 
 # Stage 2: Production environment
 FROM node:${NODE_VERSION}-slim AS prod
